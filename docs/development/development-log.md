@@ -59,3 +59,14 @@ Status: COMPLETED
 - Git: c44b086 "build: add pyproject, src package and quality tooling"
 - Known limitations: entry point prints version only (engine starts Phase 2)
 - Next step: Phase 1, Step 1.3
+
+## 2026-12-28 — Phase 1, Step 1.3: GitHub Repository, CI and Blender on PATH
+Status: COMPLETED
+- New: .github/workflows/ci.yml; ~/.local/bin/blender symlink (outside repo)
+- Remote: https://github.com/BtoGnoHan/gt_city (private), main tracks origin/main
+- Auth: GitHub CLI (gh), HTTPS, credentials in system keyring
+- Quality gates (CI, ubuntu-latest, Python 3.14):
+  - run 52333871833 -> success in 31s (ruff, ruff format, mypy, pytest, smoke)
+- Git: 32b659a "ci: add GitHub Actions workflow for ruff, mypy and pytest"
+- Known limitations: CI is headless; graphical checks remain local/manual
+- Phase 1 COMPLETED. Next step: Phase 2, Step 2.1 — Initialize the Panda3D Application

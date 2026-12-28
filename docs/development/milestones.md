@@ -6,7 +6,7 @@ Status per phase: PLANNED | IN PROGRESS | IMPLEMENTED | TESTED | VERIFIED | COMP
 | Phase | Title | Status |
 |---|---|---|
 | 0 | Project Planning | COMPLETED |
-| 1 | Development Environment | IN PROGRESS |
+| 1 | Development Environment | COMPLETED |
 | 2 | Engine Foundation | PLANNED |
 | 3 | Character Prototype | PLANNED |
 | 4 | Environment Prototype | PLANNED |
