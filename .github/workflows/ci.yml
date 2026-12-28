@@ -37,5 +37,7 @@ jobs:
       - name: pytest
         run: pytest -q
 
-      - name: Entry-point smoke test
-        run: python -m gt_city
+      - name: Headless smoke test (no display in CI)
+        run: |
+          python -m gt_city --version
+          python -c "import gt_city.app.game_app"

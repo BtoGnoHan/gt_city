@@ -15,8 +15,10 @@ def test_version_matches_installed_metadata() -> None:
     assert version("gt_city") == gt_city.__version__
 
 
-def test_main_returns_zero_and_prints_version(capsys: pytest.CaptureFixture[str]) -> None:
-    exit_code = main()
+def test_version_flag_returns_zero_and_prints_version(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    exit_code = main(["--version"])
     captured = capsys.readouterr()
     assert exit_code == 0
     assert f"gt_city {gt_city.__version__}" in captured.out
