@@ -43,3 +43,8 @@ files = ["src", "tests"]
 [[tool.mypy.overrides]]
 module = ["panda3d.*", "direct.*"]
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Panda3D's ShowBase is untyped (Any); allow subclassing it in this one module only.
+module = ["gt_city.app.game_app"]
+disallow_subclassing_any = false
