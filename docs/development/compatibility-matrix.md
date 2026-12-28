@@ -15,9 +15,9 @@ Status legend: VERIFIED (evidence recorded) | TO VERIFY (planned check) | DEFERR
 | SQLAlchemy | — | TO VERIFY | — | MIT | TO VERIFY | Phase 1 install |
 | Pydantic | v2 | TO VERIFY | — | MIT | TO VERIFY | Phase 1 install |
 | PyYAML | — | TO VERIFY | — | MIT | TO VERIFY | Phase 1 install |
-| pytest | — | TO VERIFY | — | MIT | TO VERIFY | Phase 1 |
-| Ruff | — | n/a (binary) | — | MIT | TO VERIFY | Phase 1 |
-| mypy | — | TO VERIFY | — | MIT | TO VERIFY | Phase 1 |
+| pytest | 9.2.0 | yes | yes | MIT | VERIFIED | installed via pip install -e ".[dev]", 2026-12-28 |
+| Ruff | 0.17.8 | n/a (binary) | yes | MIT | VERIFIED | installed via pip, 2026-12-28 |
+| mypy | 2.5.0 | cp314 wheel | yes | MIT | VERIFIED | installed via pip, 2026-12-28 |
 | pyarrow (Parquet) | — | — | — | Apache-2.0 | DEFERRED | only when a dataset needs it |
 | PyInstaller | — | TO VERIFY | — | GPL w/ bootloader exception | DEFERRED | ADR-0001 |
 | Inno Setup | — | n/a | Windows only | Inno Setup license | DEFERRED | ADR-0001 |

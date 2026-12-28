@@ -44,3 +44,18 @@ Status: COMPLETED
 - Git: 5d08aa9 "chore: initialize repository with planning docs and environment checks"
 - Known limitations: "XFree86-DGA missing" notice; relative mouse mode untested (R07)
 - Next step: Phase 1, Step 1.2
+
+## 2026-12-28 — Phase 1, Step 1.2: Package Layout and Quality Tooling
+Status: COMPLETED
+- New: pyproject.toml, README.md, .vscode/settings.json, .vscode/extensions.json,
+  src/gt_city/__init__.py, src/gt_city/__main__.py, tests/unit/test_package.py
+- Installed: pytest 9.2.0, ruff 0.17.8, mypy 2.5.0 (panda3d 1.10.16 unchanged)
+- Quality gates:
+  - pytest -q -> 5 passed in 0.03s
+  - ruff check . -> All checks passed!
+  - ruff format --check . -> 14 files already formatted
+  - mypy -> Success: no issues found in 3 source files
+  - python -m gt_city / gt-city -> prints "gt_city 0.1.0"
+- Git: c44b086 "build: add pyproject, src package and quality tooling"
+- Known limitations: entry point prints version only (engine starts Phase 2)
+- Next step: Phase 1, Step 1.3
