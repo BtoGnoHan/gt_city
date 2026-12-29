@@ -49,6 +49,4 @@ class WindowSettings:
 
     def describe(self) -> str:
         """Short human-readable summary for logs."""
-        return (
-            f"{self.width}x{self.height}, fullscreen={self.fullscreen}, vsync={self.vsync}"
-        )
+        return f"{self.width}x{self.height}, fullscreen={self.fullscreen}, vsync={self.vsync}"
