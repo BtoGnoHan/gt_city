@@ -71,3 +71,20 @@ Status: COMPLETED
 - Git: 32b659a "ci: add GitHub Actions workflow for ruff, mypy and pytest"
 - Known limitations: CI is headless; graphical checks remain local/manual
 - Phase 1 COMPLETED. Next step: Phase 2, Step 2.1 — Initialize the Panda3D Application
+
+## 2026-12-28 — Phase 2, Step 2.1: Initialize the Panda3D Application
+Status: COMPLETED
+- New: core/logging_setup.py, app/window_settings.py, app/graphics_info.py,
+  app/game_app.py, tests (logging, window settings, graphics info, CLI)
+- Modified: __main__.py (CLI: --version, --smoke-frames, --log-level),
+  tests/unit/test_package.py, pyproject.toml (mypy override), ci.yml (headless smoke)
+- Quality gates: pytest 20 passed; ruff check OK; ruff format OK (after fix); mypy OK (13 files)
+- Runtime evidence:
+  - NVIDIA smoke (120 frames): renderer "NVIDIA GeForce RTX 2050/PCIe/SSE2", exit 0
+  - Intel smoke (120 frames): non-NVIDIA warning logged, exit 0
+  - Esc: "Quit requested" + "exited cleanly", exit 0
+  - Window close button: exits with code 0 (Panda3D handles exit; no clean-exit log line)
+  - logs/gt_city.log written and git-ignored
+- Git: PR #1 (aab292f, merge 9300d64) + formatting fix if needed
+- Lessons: run `ruff format .` before committing; merge only after all PR checks pass
+- Next step: Phase 2, Step 2.2 — Fixed timestep (GameClock) and PhysicsService
