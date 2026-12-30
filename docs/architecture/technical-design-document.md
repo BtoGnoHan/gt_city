@@ -45,7 +45,7 @@ Rules:
   interpolate between physics states.
 - Order per fixed step: input actions -> gameplay systems -> physics step ->
   event dispatch.
-- Exact Bullet stepping call is decided and tested in Phase 2.
+- Bullet stepping (decided Step 2.2): do_physics(fixed_dt, 0, fixed_dt) = exactly one step per fixed update; FixedStepClock owns the accumulator (cap 0.25 s, max 8 steps/frame).
 
 ## 4. Event architecture
 - Events are frozen dataclasses with typed payloads (e.g. VehicleEntered(entity_id, vehicle_id, seat)).

@@ -56,9 +56,14 @@ def main(argv: ArgList | None = None) -> int:
     # Imported here so `--version` and headless tests never load the window system.
     from gt_city.app.game_app import GameApp
     from gt_city.app.window_settings import WindowSettings
+    from gt_city.core.clock import FixedStepClock
+    from gt_city.physics.service import PhysicsService
+
+    clock = FixedStepClock()
+    physics = PhysicsService(fixed_dt=clock.fixed_dt)
 
     try:
-        app = GameApp(WindowSettings(), smoke_frames=smoke_frames)
+        app = GameApp(WindowSettings(), clock=clock, physics=physics, smoke_frames=smoke_frames)
     except RuntimeError:
         logger.exception("Failed to start the game window")
         return 1
