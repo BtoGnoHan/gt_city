@@ -88,3 +88,19 @@ Status: COMPLETED
 - Git: PR #1 (aab292f, merge 9300d64) + formatting fix if needed
 - Lessons: run `ruff format .` before committing; merge only after all PR checks pass
 - Next step: Phase 2, Step 2.2 — Fixed timestep (GameClock) and PhysicsService
+
+## 2026-12-30 — Phase 2, Step 2.2: Fixed Timestep and PhysicsService
+Status: COMPLETED
+- New: core/clock.py (FixedStepClock), physics/service.py (PhysicsService),
+  tests/unit/test_clock.py, tests/integration/test_physics_service.py
+- Modified: app/game_app.py (frame-update task, smoke statistics),
+  __main__.py (constructs clock + physics), TDD (Bullet stepping decision)
+- Quality gates: pytest 33 passed; ruff format/check OK; mypy OK (18 files)
+- Runtime evidence (RTX 2050, vsync, 144 Hz display):
+  - Smoke 288 frames: 125 physics steps, 2.083 s simulated (60 Hz confirmed)
+  - Falling-ball test: Bullet takes exactly one 1/60 s step per step()
+  - Esc: "Quit requested" + "exited cleanly", exit 0 (also verifies Step 2.1)
+- Known limitations: first frame dt includes window creation (0.5–2.9 s),
+  so 7 steps are dropped and a warning is logged at every startup.
+  Planned fix: ignore the startup frame (Step 2.5, scene manager).
+- Next step: Phase 2, Step 2.3 — Configuration manager (YAML + Pydantic)
