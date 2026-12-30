@@ -1,0 +1,20 @@
+# gt_city game configuration.
+# Every key is validated at startup; unknown keys are rejected (typo protection).
+
+window:
+  title: gt_city
+  width: 1280          # pixels, minimum 320
+  height: 720          # pixels, minimum 240
+  fullscreen: false
+  vsync: true          # limits FPS to the display refresh rate
+
+simulation:
+  fixed_timestep_hz: 60      # physics/gameplay steps per second (10-240)
+  max_frame_dt_s: 0.25       # longest frame time accepted before clamping
+  max_steps_per_frame: 8     # catch-up limit per rendered frame
+
+physics:
+  gravity_z: -9.81     # m/s^2, +Z is up, must be <= 0
+
+logging:
+  level: INFO          # DEBUG, INFO, WARNING or ERROR (CLI --log-level overrides)
